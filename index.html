@@ -2,198 +2,700 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A CAS project from Mumbai: what happens to old phones and chargers, and how to recycle e-waste the right way in India. Includes a calculator to weigh your drawer.">
+<meta property="og:title" content="The Drawer Project: What's in your drawer?">
+<meta property="og:description" content="Facts about e-waste, what is inside a phone, and how to recycle properly in India.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thedrawerproject.in">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔌</text></svg>">
 <title>The Drawer Project: E-Waste Awareness, Mumbai</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&family=Caveat:wght@700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#f4ecdc;--bg2:#ebe0c8;--ink:#2a2118;--mute:#6b5d4b;--accent:#c4472b;--green:#3f6b4f;--card:#fbf6ea;--line:#d9ccb0;--tape:#e8c968;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1712;--bg2:#241f18;--ink:#f0e6d2;--mute:#b3a58d;--accent:#ee7a5c;--green:#8fc3a0;--card:#2a241b;--line:#40372a;--tape:#a58a2e;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1b1712;--bg2:#241f18;--ink:#f0e6d2;--mute:#b3a58d;--accent:#ee7a5c;--green:#8fc3a0;--card:#2a241b;--line:#40372a;--tape:#a58a2e;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0}
-.hand{font-family:Caveat,cursive;font-weight:700;color:var(--accent)}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px;gap:14px}
-nav b{font-family:Fraunces,serif;font-size:18px}
-nav div{display:flex;gap:18px;font-size:14px;overflow-x:auto;white-space:nowrap}
-nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--accent)}
-.hero{padding:70px 0 50px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(40px,7vw,78px);font-weight:700;letter-spacing:-1.5px}
-.hero h1 em{color:var(--accent);font-weight:400}
-.hero p.lead{font-size:20px;color:var(--mute);max-width:34ch;margin:22px 0}
-.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:13px 24px;border-radius:99px;text-decoration:none;font-weight:700;font-size:15px}
-.note{position:relative;background:var(--card);border:1px solid var(--line);padding:22px 22px 18px;transform:rotate(1.8deg);box-shadow:4px 6px 0 var(--line)}
-.note::before{content:"";position:absolute;top:-12px;left:42%;width:84px;height:24px;background:var(--tape);opacity:.85;transform:rotate(-3deg)}
-.note h3{font-size:20px;margin-bottom:10px}
-.note ul{margin:0;padding:0;list-style:none;font-family:Caveat,cursive;font-size:24px;line-height:1.5}
-.note li::before{content:"☐ ";color:var(--accent)}
-.note .foot{font-size:13px;color:var(--mute);margin-top:12px;font-family:"DM Sans"}
-section{padding:60px 0;border-top:1px solid var(--line)}
-.kicker{font-family:Caveat,cursive;font-size:26px;color:var(--accent);display:block;margin-bottom:6px;transform:rotate(-1.5deg)}
-h2{font-size:clamp(30px,4.5vw,48px);margin-bottom:16px;max-width:20ch}
-.sub{color:var(--mute);max-width:60ch;margin:0 0 34px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.stat{background:var(--card);border:1px solid var(--line);padding:22px;border-radius:4px}
-.stat:nth-child(2){transform:rotate(-.8deg)}.stat:nth-child(3){transform:rotate(.7deg)}
-.stat .n{font-family:Fraunces,serif;font-size:50px;font-weight:700;line-height:1;color:var(--accent)}
-.stat p{margin:10px 0 0;font-size:15px}
-.stat small{color:var(--mute);display:block;margin-top:8px;font-size:12px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.col{background:var(--card);border:1px solid var(--line);padding:26px;border-radius:4px}
-.col h3{font-size:24px;margin-bottom:12px}
-.col.bad{border-top:5px solid var(--accent)}.col.good{border-top:5px solid var(--green)}
-.col li{margin-bottom:8px}.col ul{padding-left:18px;margin:0}
-.calc{background:var(--bg2);border:2px dashed var(--line);padding:28px;border-radius:6px}
-.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:22px}
-.row{display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:10px 14px;border:1px solid var(--line)}
-.row span{font-size:15px}
-.ctl{display:flex;align-items:center;gap:10px}
-.ctl button{width:32px;height:32px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);font-size:18px;cursor:pointer}
-.ctl button:hover{background:var(--ink);color:var(--bg)}
-.ctl output{min-width:20px;text-align:center;font-weight:700}
-.result{font-family:Fraunces,serif;font-size:clamp(22px,3vw,30px)}
-.result b{color:var(--accent)}
-.fine{font-size:13px;color:var(--mute);margin-top:10px}
-.steps{counter-reset:s;display:grid;gap:16px}
-.step{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
-.step::before{counter-increment:s;content:counter(s);font-family:Fraunces,serif;font-size:44px;color:var(--accent);line-height:1}
-.step h3{font-size:22px;margin-bottom:4px}.step p{margin:0;color:var(--mute)}
-.local{background:var(--ink);color:var(--bg);padding:34px;border-radius:6px}
-.local h2{color:var(--bg)}.local p{max-width:60ch}.local a{color:var(--tape)}
-.local .hand{color:var(--tape)}
-.src li{margin-bottom:8px;font-size:15px}
-a{color:var(--accent)}
-footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-.ph{background:var(--tape);color:#2a2118;padding:0 6px;border-radius:3px}
-@media(max-width:760px){.hero,.two{grid-template-columns:1fr}.hero{padding-top:40px}nav div{gap:12px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ---------- basic page setup ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #f4ecdc;
+  color: #2a2118;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: "Fraunces", Georgia, serif;
+  margin: 0;
+}
+
+h2 {
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+
+a {
+  color: #c4472b;
+}
+
+.wrap {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+section {
+  padding: 50px 0;
+  border-top: 1px solid #d9ccb0;
+}
+
+.kicker {
+  font-family: "Caveat", cursive;
+  font-size: 26px;
+  color: #c4472b;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.sub {
+  color: #6b5d4b;
+  max-width: 600px;
+  margin-bottom: 30px;
+}
+
+.fine {
+  font-size: 13px;
+  color: #6b5d4b;
+}
+
+/* ---------- navigation bar ---------- */
+nav {
+  background-color: #f4ecdc;
+  border-bottom: 1px solid #d9ccb0;
+  padding: 12px 0;
+}
+
+nav .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+nav b {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 18px;
+}
+
+nav a {
+  color: #6b5d4b;
+  text-decoration: none;
+  font-size: 14px;
+  margin-left: 14px;
+}
+
+/* ---------- top section ---------- */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 60px 0 50px 0;
+}
+
+.hero-left {
+  width: 60%;
+}
+
+.hero-right {
+  width: 35%;
+  margin-left: 5%;
+}
+
+.hero h1 {
+  font-size: 64px;
+}
+
+.hero h1 em {
+  color: #c4472b;
+}
+
+.lead {
+  font-size: 20px;
+  color: #6b5d4b;
+  max-width: 400px;
+}
+
+.btn {
+  display: inline-block;
+  background-color: #2a2118;
+  color: #f4ecdc;
+  padding: 13px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.note {
+  background-color: #fbf6ea;
+  border: 1px solid #d9ccb0;
+  padding: 20px;
+  box-shadow: 4px 6px 0px #d9ccb0;
+}
+
+.note ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: "Caveat", cursive;
+  font-size: 24px;
+}
+
+/* ---------- stat boxes ---------- */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.stat {
+  width: 22%;
+  margin: 1%;
+  background-color: #fbf6ea;
+  border: 1px solid #d9ccb0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.stat .n {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 44px;
+  font-weight: bold;
+  color: #c4472b;
+}
+
+.stat small {
+  color: #6b5d4b;
+  font-size: 12px;
+}
+
+/* ---------- two column boxes ---------- */
+.two {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.col {
+  width: 47%;
+  background-color: #fbf6ea;
+  border: 1px solid #d9ccb0;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.good {
+  border-top: 5px solid #3f6b4f;
+  margin-right: 3%;
+}
+
+.bad {
+  border-top: 5px solid #c4472b;
+}
+
+.col h3 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+/* ---------- drawer calculator ---------- */
+.calc {
+  background-color: #ebe0c8;
+  border: 2px dashed #d9ccb0;
+  padding: 26px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fbf6ea;
+  border: 1px solid #d9ccb0;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+
+.row button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #2a2118;
+  background-color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.row span.count {
+  display: inline-block;
+  width: 30px;
+  text-align: center;
+  font-weight: bold;
+}
+
+#out {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 26px;
+  margin-top: 20px;
+}
+
+/* ---------- steps ---------- */
+.step {
+  display: flex;
+  padding: 16px 0;
+  border-bottom: 1px solid #d9ccb0;
+}
+
+.step .num {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 44px;
+  color: #c4472b;
+  width: 70px;
+}
+
+.step h3 {
+  font-size: 22px;
+}
+
+.step p {
+  margin: 0;
+  color: #6b5d4b;
+}
+
+/* ---------- Mumbai box ---------- */
+.local {
+  background-color: #2a2118;
+  color: #f4ecdc;
+  padding: 30px;
+}
+
+.local h2 {
+  color: #f4ecdc;
+}
+
+.local a {
+  color: #e8c968;
+}
+
+.local .kicker {
+  color: #e8c968;
+}
+
+footer {
+  padding: 40px 0;
+  border-top: 1px solid #d9ccb0;
+  color: #6b5d4b;
+  font-size: 14px;
+}
+
+/* ---------- phone screens ---------- */
+@media (max-width: 760px) {
+  .hero-left, .hero-right, .col, .stat {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .good {
+    margin-bottom: 20px;
+  }
+  .stat {
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: 44px;
+  }
+  .hero-right {
+    margin-top: 30px;
+  }
+}
 </style>
 </head>
+
 <body>
-<nav><div class="wrap"><b>The Drawer Project</b><div><a href="#numbers">The numbers</a><a href="#inside">Inside a phone</a><a href="#drawer">Your drawer</a><a href="#act">What to do</a><a href="#mumbai">Mumbai</a><a href="#sources">Sources</a></div></div></nav>
 
-<main class="wrap">
-<header class="hero">
-<div>
-<span class="kicker">a CAS service project · Cuffe Parade, Mumbai</span>
-<h1>What’s in your <em>drawer?</em></h1>
-<p class="lead">Almost every home has one: a drawer of dead phones, tangled chargers and cables nobody dares throw out. This is where that drawer ends up, and why it matters.</p>
-<a class="btn" href="#drawer">Count your drawer →</a>
+<nav>
+  <div class="wrap">
+    <b>The Drawer Project</b>
+    <div>
+      <a href="#numbers">The numbers</a>
+      <a href="#inside">Inside a phone</a>
+      <a href="#drawer">Your drawer</a>
+      <a href="#act">What to do</a>
+      <a href="#mumbai">Mumbai</a>
+      <a href="#sources">Sources</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- TOP SECTION -->
+  <div class="hero">
+    <div class="hero-left">
+      <span class="kicker">a CAS service project, Cuffe Parade, Mumbai</span>
+      <h1>What's in your <em>drawer?</em></h1>
+      <p class="lead">Almost every home has one: a drawer of dead phones, tangled chargers and cables nobody dares throw out. This is where that drawer ends up, and why it matters.</p>
+      <a class="btn" href="#drawer">Count your drawer</a>
+    </div>
+    <div class="hero-right">
+      <div class="note">
+        <h3>Found in a typical drawer</h3>
+        <ul>
+          <li>the phone before last</li>
+          <li>3 chargers (1 works)</li>
+          <li>earphones, one side dead</li>
+          <li>a laptop "for parts"</li>
+        </ul>
+        <p class="fine">If you ticked even one: keep reading.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NUMBERS -->
+  <section id="numbers">
+    <span class="kicker">first, the scale</span>
+    <h2>The world made 62 million tonnes of it in one year</h2>
+    <p class="sub">E-waste is anything with a plug or a battery that has been thrown out. It is the fastest growing solid waste stream in the world.</p>
+    <div class="stats">
+      <div class="stat">
+        <div class="n">62 Mt</div>
+        <p>of e-waste generated worldwide in 2022, up 82% since 2010.</p>
+        <small>UN Global E-waste Monitor 2024</small>
+      </div>
+      <div class="stat">
+        <div class="n">22%</div>
+        <p>was documented as properly collected and recycled. The rest went elsewhere.</p>
+        <small>UN Global E-waste Monitor 2024</small>
+      </div>
+      <div class="stat">
+        <div class="n">82 Mt</div>
+        <p>is the forecast for 2030 if nothing changes.</p>
+        <small>UN Global E-waste Monitor 2024</small>
+      </div>
+      <div class="stat">
+        <div class="n">4.1 Mt</div>
+        <p>generated by India in 2022, among the three largest producers.</p>
+        <small>UN Global E-waste Monitor 2024</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIDE A PHONE -->
+  <section id="inside">
+    <span class="kicker">crack it open</span>
+    <h2>Inside a phone: treasure and poison</h2>
+    <p class="sub">The same device holds valuable metals worth recovering and substances that harm people when it is burned or dumped.</p>
+    <div class="two">
+      <div class="col good">
+        <h3>Worth recovering</h3>
+        <ul>
+          <li><b>Copper, gold, silver, palladium</b> in circuit boards and connectors</li>
+          <li><b>Cobalt and lithium</b> in the battery</li>
+          <li><b>Rare earth elements</b> in speakers and vibration motors</li>
+        </ul>
+        <p class="fine">Globally, the metals in e-waste were worth about US$91 billion in 2022, and most of that value was lost.</p>
+      </div>
+      <div class="col bad">
+        <h3>Harmful if mishandled</h3>
+        <ul>
+          <li><b>Lead</b> in solder, which affects the nervous system, especially in children</li>
+          <li><b>Mercury</b> in some screens and lamps</li>
+          <li><b>Cadmium</b> in some batteries and components</li>
+          <li><b>Brominated flame retardants</b> in plastic casings, which release toxic fumes when burned</li>
+          <li><b>Lithium batteries</b> can catch fire if crushed in a bin or a garbage truck</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRAWER CALCULATOR -->
+  <section id="drawer">
+    <span class="kicker">try it</span>
+    <h2>Weigh your drawer</h2>
+    <p class="sub">Tap to add what is sitting unused at home. This gives a rough estimate using typical device weights.</p>
+
+    <div class="calc">
+
+      <div class="row">
+        <span>Old phones</span>
+        <div>
+          <button onclick="removePhone()">-</button>
+          <span class="count" id="phoneCount">0</span>
+          <button onclick="addPhone()">+</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <span>Chargers and cables</span>
+        <div>
+          <button onclick="removeCharger()">-</button>
+          <span class="count" id="chargerCount">0</span>
+          <button onclick="addCharger()">+</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <span>Earphones</span>
+        <div>
+          <button onclick="removeEarphone()">-</button>
+          <span class="count" id="earphoneCount">0</span>
+          <button onclick="addEarphone()">+</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <span>Tablets</span>
+        <div>
+          <button onclick="removeTablet()">-</button>
+          <span class="count" id="tabletCount">0</span>
+          <button onclick="addTablet()">+</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <span>Laptops</span>
+        <div>
+          <button onclick="removeLaptop()">-</button>
+          <span class="count" id="laptopCount">0</span>
+          <button onclick="addLaptop()">+</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <span>Small gadgets (radios, clocks, torches)</span>
+        <div>
+          <button onclick="removeGadget()">-</button>
+          <span class="count" id="gadgetCount">0</span>
+          <button onclick="addGadget()">+</button>
+        </div>
+      </div>
+
+      <div id="out">Add something to begin.</div>
+      <p class="fine">Typical weights are approximate averages, not measurements. Your actual devices will differ.</p>
+    </div>
+  </section>
+
+  <!-- WHAT TO DO -->
+  <section id="act">
+    <span class="kicker">the useful part</span>
+    <h2>Five things to do instead of keeping it or binning it</h2>
+
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h3>Don't put it in the dry waste bin</h3>
+        <p>Batteries and circuit boards do not belong in household garbage. Keep e-waste in a separate bag.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h3>Wipe your data first</h3>
+        <p>Sign out of accounts and do a factory reset. Remove SIM and memory cards.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h3>Can it be used again?</h3>
+        <p>A working phone or laptop can be repaired, donated or handed to someone who needs it. Reuse is better than recycling.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">4</div>
+      <div>
+        <h3>Hand it to an authorised channel</h3>
+        <p>Use a recycler authorised under the Indian rules, or the take-back programme of the brand that made it. Informal scrap dealers often strip devices unsafely.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">5</div>
+      <div>
+        <h3>Tell two people</h3>
+        <p>Most households simply do not know that a take-back route exists.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE LAW -->
+  <section id="law">
+    <span class="kicker">the rules</span>
+    <h2>India already has an e-waste law</h2>
+    <p class="sub">The <b>E-Waste (Management) Rules, 2022</b>, in force from 1 April 2023, use Extended Producer Responsibility (EPR): manufacturers, producers, refurbishers and recyclers must register, and producers have to meet recycling targets backed by EPR certificates. The idea is that the company that sells a device is responsible for what happens when it dies. As a consumer, your part is to use the proper route.</p>
+  </section>
+
+  <!-- MUMBAI -->
+  <section id="mumbai">
+    <div class="local">
+      <span class="kicker">for Mumbai</span>
+      <h2>Where do you take it?</h2>
+      <p>I am not listing a drop-off address here on purpose, because collection points change and a wrong address wastes your trip. Instead, check these before you go:</p>
+      <ul>
+        <li>The authorised recycler list on the <a href="https://cpcb.nic.in/" target="_blank" rel="noopener">CPCB website</a> (search for e-waste authorisations)</li>
+        <li>The Maharashtra Pollution Control Board for recyclers in the state</li>
+        <li>The take-back or exchange page of your phone or laptop brand</li>
+        <li>Your residential society or RWA, which can arrange a bulk pickup</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <span class="kicker">about this project</span>
+    <h2>Why I made this</h2>
+    <p class="sub">I'm interested in technology and web development, and I kept noticing how many old gadgets sit unused in people's homes. E-waste is a growing problem, and most people I talk to don't really know what to do with a dead phone or charger, so it ends up in a drawer or the bin. I wanted to use the skills I already have to help. So I built this site to explain the problem, show what responsible recycling looks like, and point people in Mumbai towards recycling options they can trust.</p>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <span class="kicker">where the facts come from</span>
+    <h2>Sources</h2>
+    <ul>
+      <li>Baldé, C.P. et al. <i>The Global E-waste Monitor 2024</i>. UNITAR and ITU. <a href="https://ewastemonitor.info/" target="_blank" rel="noopener">ewastemonitor.info</a></li>
+      <li>Ministry of Environment, Forest and Climate Change, India. <i>E-Waste (Management) Rules, 2022</i>. <a href="https://cpcb.nic.in/" target="_blank" rel="noopener">cpcb.nic.in</a></li>
+      <li>World Health Organization. <i>Children and digital dumpsites: e-waste exposure and child health</i>, 2021.</li>
+    </ul>
+    <p class="fine">Figures were checked at the time of writing. Please re-check them against the originals before you present.</p>
+  </section>
+
 </div>
-<aside class="note">
-<h3>Found in a typical drawer</h3>
-<ul><li>the phone before last</li><li>3 chargers (1 works)</li><li>earphones, one side dead</li><li>a laptop “for parts”</li></ul>
-<p class="foot">If you ticked even one: keep reading.</p>
-</aside>
-</header>
 
-<section id="numbers">
-<span class="kicker">first, the scale</span>
-<h2>The world made 62 million tonnes of it in one year</h2>
-<p class="sub">E-waste is anything with a plug or a battery that has been thrown out. It is the fastest growing solid waste stream in the world.</p>
-<div class="stats">
-<div class="stat"><div class="n">62 Mt</div><p>of e-waste generated worldwide in 2022, up 82% since 2010.</p><small>UN Global E-waste Monitor 2024</small></div>
-<div class="stat"><div class="n">22%</div><p>was documented as properly collected and recycled. The rest went elsewhere.</p><small>UN Global E-waste Monitor 2024</small></div>
-<div class="stat"><div class="n">82 Mt</div><p>is the forecast for 2030 if nothing changes.</p><small>UN Global E-waste Monitor 2024</small></div>
-<div class="stat"><div class="n">≈4.1 Mt</div><p>generated by India in 2022, among the three largest producers.</p><small>UN Global E-waste Monitor 2024</small></div>
-</div>
-</section>
-
-<section id="inside">
-<span class="kicker">crack it open</span>
-<h2>Inside a phone: treasure and poison</h2>
-<p class="sub">The same device holds valuable metals worth recovering and substances that harm people when it is burned or dumped.</p>
-<div class="two">
-<div class="col good"><h3>Worth recovering</h3><ul><li><b>Copper, gold, silver, palladium</b> in circuit boards and connectors</li><li><b>Cobalt and lithium</b> in the battery</li><li><b>Rare earth elements</b> in speakers and vibration motors</li></ul><p class="fine">Globally, the metals in e-waste were worth about US$91 billion in 2022, and most of that value was lost.</p></div>
-<div class="col bad"><h3>Harmful if mishandled</h3><ul><li><b>Lead</b> in solder, which affects the nervous system, especially in children</li><li><b>Mercury</b> in some screens and lamps</li><li><b>Cadmium</b> in some batteries and components</li><li><b>Brominated flame retardants</b> in plastic casings, which release toxic fumes when burned</li><li><b>Lithium batteries</b> can catch fire if crushed in a bin or a garbage truck</li></ul></div>
-</div>
-</section>
-
-<section id="drawer">
-<span class="kicker">try it</span>
-<h2>Weigh your drawer</h2>
-<p class="sub">Tap to add what is sitting unused at home. This gives a rough estimate using typical device weights.</p>
-<div class="calc">
-<div class="rows" id="rows"></div>
-<div class="result" id="out">Add something to begin.</div>
-<p class="fine">Typical weights are approximate averages, not measurements. Your actual devices will differ.</p>
-</div>
-</section>
-
-<section id="act">
-<span class="kicker">the useful part</span>
-<h2>Five things to do instead of keeping it or binning it</h2>
-<div class="steps">
-<div class="step"><div><h3>Don’t put it in the dry waste bin</h3><p>Batteries and circuit boards do not belong in household garbage. Keep e-waste in a separate bag.</p></div></div>
-<div class="step"><div><h3>Wipe your data first</h3><p>Sign out of accounts and do a factory reset. Remove SIM and memory cards.</p></div></div>
-<div class="step"><div><h3>Can it be used again?</h3><p>A working phone or laptop can be repaired, donated or handed to someone who needs it. Reuse is better than recycling.</p></div></div>
-<div class="step"><div><h3>Hand it to an authorised channel</h3><p>Use a recycler authorised under the Indian rules, or the take-back programme of the brand that made it. Informal scrap dealers often strip devices unsafely.</p></div></div>
-<div class="step"><div><h3>Tell two people</h3><p>Most households simply do not know that a take-back route exists.</p></div></div>
-</div>
-</section>
-
-<section id="law">
-<span class="kicker">the rules</span>
-<h2>India already has an e-waste law</h2>
-<p class="sub">The <b>E-Waste (Management) Rules, 2022</b>, in force from 1 April 2023, use Extended Producer Responsibility (EPR): manufacturers, producers, refurbishers and recyclers must register, and producers have to meet recycling targets backed by EPR certificates. The idea is that the company that sells a device is responsible for what happens when it dies. As a consumer, your part is to use the proper route.</p>
-</section>
-
-<section id="mumbai">
-<div class="local">
-<span class="kicker hand">for Mumbai</span>
-<h2>Where do you take it?</h2>
-<p>I am not listing a drop-off address here on purpose, because collection points change and a wrong address wastes your trip. Instead, check these before you go:</p>
-<ul>
-<li>The authorised recycler list on the <a href="https://cpcb.nic.in/" target="_blank" rel="noopener">CPCB website</a> (search for e-waste authorisations)</li>
-<li>The Maharashtra Pollution Control Board for recyclers in the state</li>
-<li>The take-back or exchange page of your phone or laptop brand</li>
-<li>Your residential society or RWA, which can arrange a bulk pickup</li>
-</ul>
-</div>
-</section>
-
-<section id="about">
-<span class="kicker">about this project</span>
-<h2>Why I made this</h2>
-<p class="sub">I’m interested in technology and web development, and I kept noticing how many old gadgets sit unused in people’s homes. E-waste is a growing problem, and most people I talk to don’t really know what to do with a dead phone or charger, so it ends up in a drawer or the bin. I wanted to use the skills I already have to help. So I built this site to explain the problem, show what responsible recycling looks like, and point people in Mumbai towards recycling options they can trust.</p>
-</section>
-
-<section id="sources">
-<span class="kicker">where the facts come from</span>
-<h2>Sources</h2>
-<ul class="src">
-<li>Baldé, C.P. et al. <i>The Global E-waste Monitor 2024</i>. UNITAR and ITU. <a href="https://ewastemonitor.info/" target="_blank" rel="noopener">ewastemonitor.info</a></li>
-<li>Ministry of Environment, Forest and Climate Change, India. <i>E-Waste (Management) Rules, 2022</i>. <a href="https://cpcb.nic.in/" target="_blank" rel="noopener">cpcb.nic.in</a></li>
-<li>World Health Organization. <i>Children and digital dumpsites: e-waste exposure and child health</i>, 2021.</li>
-</ul>
-<p class="fine">Figures were checked at the time of writing. Please re-check them against the originals before you present.</p>
-</section>
-</main>
-
-<footer><div class="wrap">Made by Shiv Jashnani, B.D Somani International School, Cuffe Parade, Mumbai · 2026</div></footer>
+<footer>
+  <div class="wrap">Made by Shiv Jashnani, B.D Somani International School, Cuffe Parade, Mumbai, 2026</div>
+</footer>
 
 <script>
-const items=[["Old phones",0.18],["Chargers and cables",0.15],["Earphones",0.05],["Tablets",0.5],["Laptops",2.2],["Small gadgets (radios, clocks, torches)",0.4]];
-const counts=items.map(()=>0);
-const rows=document.getElementById("rows"),out=document.getElementById("out");
-function render(){
-  const kg=counts.reduce((a,c,i)=>a+c*items[i][1],0),n=counts.reduce((a,c)=>a+c,0);
-  out.innerHTML=n?"That is about <b>"+kg.toFixed(1)+" kg</b> across <b>"+n+"</b> items. All of it can go to an authorised recycler, not the bin.":"Add something to begin.";
+// How many of each item the person has added
+var phones = 0;
+var chargers = 0;
+var earphones = 0;
+var tablets = 0;
+var laptops = 0;
+var gadgets = 0;
+
+// Weight of one item in kg
+var phoneWeight = 0.18;
+var chargerWeight = 0.15;
+var earphoneWeight = 0.05;
+var tabletWeight = 0.5;
+var laptopWeight = 2.2;
+var gadgetWeight = 0.4;
+
+// This function works out the total and shows it on the page
+function updateTotal() {
+  // show each count next to its buttons
+  document.getElementById("phoneCount").innerHTML = phones;
+  document.getElementById("chargerCount").innerHTML = chargers;
+  document.getElementById("earphoneCount").innerHTML = earphones;
+  document.getElementById("tabletCount").innerHTML = tablets;
+  document.getElementById("laptopCount").innerHTML = laptops;
+  document.getElementById("gadgetCount").innerHTML = gadgets;
+
+  // add up the number of items
+  var totalItems = phones + chargers + earphones + tablets + laptops + gadgets;
+
+  // add up the weight
+  var totalKg = 0;
+  totalKg = totalKg + phones * phoneWeight;
+  totalKg = totalKg + chargers * chargerWeight;
+  totalKg = totalKg + earphones * earphoneWeight;
+  totalKg = totalKg + tablets * tabletWeight;
+  totalKg = totalKg + laptops * laptopWeight;
+  totalKg = totalKg + gadgets * gadgetWeight;
+
+  // show the message
+  if (totalItems == 0) {
+    document.getElementById("out").innerHTML = "Add something to begin.";
+  } else {
+    document.getElementById("out").innerHTML = "That is about <b>" + totalKg.toFixed(1) + " kg</b> across <b>" + totalItems + "</b> items. All of it can go to an authorised recycler, not the bin.";
+  }
 }
-items.forEach((it,i)=>{
-  const r=document.createElement("div");r.className="row";
-  r.innerHTML='<span>'+it[0]+'</span><div class="ctl"><button aria-label="Remove one">−</button><output>0</output><button aria-label="Add one">+</button></div>';
-  const [m,p]=r.querySelectorAll("button"),o=r.querySelector("output");
-  m.onclick=()=>{counts[i]=Math.max(0,counts[i]-1);o.textContent=counts[i];render()};
-  p.onclick=()=>{counts[i]++;o.textContent=counts[i];render()};
-  rows.appendChild(r);
-});
+
+// ----- phones -----
+function addPhone() {
+  phones = phones + 1;
+  updateTotal();
+}
+function removePhone() {
+  if (phones > 0) {
+    phones = phones - 1;
+  }
+  updateTotal();
+}
+
+// ----- chargers -----
+function addCharger() {
+  chargers = chargers + 1;
+  updateTotal();
+}
+function removeCharger() {
+  if (chargers > 0) {
+    chargers = chargers - 1;
+  }
+  updateTotal();
+}
+
+// ----- earphones -----
+function addEarphone() {
+  earphones = earphones + 1;
+  updateTotal();
+}
+function removeEarphone() {
+  if (earphones > 0) {
+    earphones = earphones - 1;
+  }
+  updateTotal();
+}
+
+// ----- tablets -----
+function addTablet() {
+  tablets = tablets + 1;
+  updateTotal();
+}
+function removeTablet() {
+  if (tablets > 0) {
+    tablets = tablets - 1;
+  }
+  updateTotal();
+}
+
+// ----- laptops -----
+function addLaptop() {
+  laptops = laptops + 1;
+  updateTotal();
+}
+function removeLaptop() {
+  if (laptops > 0) {
+    laptops = laptops - 1;
+  }
+  updateTotal();
+}
+
+// ----- small gadgets -----
+function addGadget() {
+  gadgets = gadgets + 1;
+  updateTotal();
+}
+function removeGadget() {
+  if (gadgets > 0) {
+    gadgets = gadgets - 1;
+  }
+  updateTotal();
+}
 </script>
+
 </body>
 </html>
